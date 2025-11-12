@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="body">
+<div class="setings">
+    <p>Theme:</p>
+    <button id="dark">Dark</button>
+    <button id="light">Light</button>
+</div>
+<form id="form" action="submit">
+    <label>
+        <input type="radio" id="income" name="options"> Income
+        <input type="radio" id="expense" name="options"> Expense
+    </label>
+    <input type="text" id="name_operation" placeholder="Write your operation">
+    <input type="number" id="price_operation" placeholder="Write a prise of operation">
+    <select id="currency">
+        <option>$</option>
+        <option>€</option>
+        <option>₼</option>
+    </select>
+    <input type="date" id="date_operation" placeholder="Date of operation">
+    <button type="submit">Start</button>
+</form>
+<div id="all_operations">
+    <p></p>
+</div>
+<div id="totals">
+    <p id="total_income">Income: 0</p>
+    <p id="total_expense">Expense: 0</p>
+    <p id="total">Total: 0</p>
+</div>
+<div id="JS">
+    <button id="importJS">Import Data from JS</button>
+    <button id="exportJS">Export Data from JS</button>
+</div>
+<div id="change_data">
+    <button id="edit">Edit Data</button>
+    <button id="delete">Delete Data</button>
+</div>
+</body>
+<script src="script.js"></script>
+</html>
