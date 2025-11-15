@@ -16,8 +16,9 @@ let importJS = document.querySelector('#importJS')
 let exportJS = document.querySelector('#exportJS')
 let editData = document.querySelector('#edit')
 let deleteData = document.querySelector('#delete')
-let id = 1;
+let id = 0;
 let informations = []
+let editIndex = null;
 window.onload = function ()
 {
     let loadInformations = localStorage.getItem('savedInformations');
@@ -40,12 +41,35 @@ window.onload = function ()
 }
 form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (name.value !== '' && price.value !== '' && date.value !== '' && price.value > 0)
-    {
-        addOperations(name.value, price.value, date.value, currency.value);
-    }
-    else
-    {
+
+    if (name.value !== '' && price.value !== '' && date.value !== '' && Number(price.value) > 0) {
+        if (editIndex !== null) {
+
+            let item = informations[editIndex];
+            item.name = name.value;
+            item.price = Number(price.value);
+            item.date = date.value;
+            item.currency = currency.value;
+            if (income.checked) {
+                item.type = "income";
+            } else
+            {
+                item.type = "expense";
+            }
+
+            editIndex = null;
+        }
+        else
+        {
+
+            addOperations(name.value, price.value, date.value, currency.value);
+        }
+
+        saveData(informations);
+        showData(informations);
+        Totals(informations);
+        form.reset();
+    } else {
         alert("Invalid operation");
     }
 })
@@ -59,24 +83,21 @@ dark.addEventListener('click',() => {
     document.cookie = "theme-dark=" + dark + "; max-age=" + 7*24*60*60;
 
 })
-editData.addEventListener('click',() => {
-    let editData = Number(prompt("Enter ID of operation to change:"));
-    let item = informations[editData - 1];
+editData.addEventListener('click', () => {
+    let idInput = Number(prompt("Enter ID of operation to change:"));
+    let item = informations[idInput - 1];
+    if (!item)
+    {
+        alert("Wrong ID!");
+        return;
+    }
+    name.value = item.name;
+    price.value = item.price;
+    date.value = item.date;
+    currency.value = item.currency;
 
-    let newName = prompt("Enter new name:", item.name);
-    let newPrice = prompt("Enter new price:", item.price);
-    let newDate = prompt("Enter new date:", item.date);
-    let newCurrency = prompt("Enter currency ($, €, ₼):", item.currency);
-
-    item.name = newName;
-    item.price = Number(newPrice);
-    item.date = newDate;
-    item.currency = newCurrency;
-
-    saveData(informations);
-    showData(informations);
-    Totals(informations);
-})
+    editIndex = idInput - 1;
+});
 deleteData.addEventListener('click',() => {
     let deleteData = Number(prompt("Enter ID of operation to delete:"));
     let index = deleteData - 1;
@@ -87,17 +108,22 @@ deleteData.addEventListener('click',() => {
 })
 importJS.addEventListener('click',() => {
     let loadInformations = localStorage.getItem('savedInformations');
-    if (loadInformations)
-    {
+    if (loadInformations) {
         informations = JSON.parse(loadInformations);
         showData(informations);
         Totals(informations);
     }
+    else
+    {
+        alert("No saved data to import!");
+    }
+
 
 })
 exportJS.addEventListener('click',() => {
     let savedInformation = JSON.stringify(informations);
     localStorage.setItem('savedInformations', savedInformation)
+    alert("Data exported successfully!");
 })
 function addOperations(name, price, date,currency) {
 if (income.checked)

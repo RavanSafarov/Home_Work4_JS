@@ -1,135 +1,120 @@
-body
-{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+* {
+    box-sizing: border-box;
     margin: 0;
-    padding: 20px;
-    background-color: #f7f7f7;
-    color: #333;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 
-.setings
-{
-    display: flex;
-    align-items: center;
-    gap: 10px;
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    padding: 30px;
+}
+
+
+.setings, #JS, #change_data {
     margin-bottom: 20px;
 }
 
-.setings p
-{
-    margin: 0;
-    font-weight: 500;
-    color: #f3c623;
+.setings p, #totals p {
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
 
-button
-{
-    padding: 6px 12px;
+button {
+    background-color: #4caf50;
+    color: #fff;
     border: none;
-    border-radius: 5px;
+    padding: 8px 15px;
+    margin: 0 5px 5px 0;
+    border-radius: 6px;
     cursor: pointer;
-    background-color: #e0e0e0;
-
+    transition: all 0.2s ease;
 }
 
-button:hover
-{
-    background-color: #d0d0d0;
+button:hover {
+    background-color: #45a049;
+}
+
+#set-dark, #dark {
+    background-color: #333;
+}
+
+#set-light, #light {
+    background-color: #ccc;
+    color: #000;
+}
+
+button:active {
+    transform: scale(0.97);
 }
 
 
-form
-{
+form {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
 }
 
-form *
-{
-    padding: 6px 10px;
+input[type="text"], input[type="number"], input[type="date"], select {
+    padding: 8px;
+    border-radius: 6px;
     border: 1px solid #ccc;
-    border-radius: 5px;
     flex: 1 1 150px;
-    box-sizing: border-box;
+}
 
+label {
+    flex: 1 1 100%;
+    margin-bottom: 5px;
 }
 
 
-form label
-{
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex: 0 0 auto;
-    padding: 0;
-    border: none;
-    color: #f3c623;
-}
-
-
-#all_operations
-{
+#all_operations {
     background-color: #fff;
-    padding: 10px;
-    border-radius: 5px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     margin-bottom: 20px;
-    color: #f3c623;
+}
+
+#all_operations p, #all_operations br {
+    margin-bottom: 5px;
 }
 
 
-
-#totals
-{
+#totals {
     display: flex;
     gap: 20px;
-    margin-bottom: 20px;
-}
-
-#totals p
-{
-    margin: 0;
-    font-weight: 500;
-    color: #f3c623;
+    font-weight: bold;
 }
 
 
-#JS
-{
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-#change_data
-{
-    display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
+#total_income {
+    color: green;
 }
 
-body.dark
-{
-    background-color: #222;
-    color: #f0f0f0;
+#total_expense {
+    color: red;
 }
 
-body.dark *
-{
-    background-color: #333;
-    color: #f0f0f0;
-    border: 1px solid #555;
+#total {
+    color: #333;
+    font-size: 1.1em;
+    font-weight: bold;
 }
 
-body.dark button
-{
-    background-color: #444;
+.setings p {
+    color: #FFD700;
 }
-
-body.dark button:hover
-{
-    background-color: #555;
+#total {
+    color: #FFD700;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: #4caf50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
 }
